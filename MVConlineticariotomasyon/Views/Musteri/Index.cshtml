@@ -1,0 +1,59 @@
+﻿@using MVConlineticariotomasyon.Models.Siniflar
+@model List<Musteri>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+<br />
+<h2>Müşteriler</h2>
+<br />
+<table id="tbl3" class=" table table-striped-columns">
+    <thead>
+        <tr>
+          
+            <th> Müşteri Ad</th>
+            <th> Müşteri Soyad</th>
+            <th> Müşteri Şehir</th>
+            <th> Müşteri Mail</th>
+            <th> Güncelle</th>
+            <th> Sil</th>
+            <th> Müşteri Detay</th>
+        </tr>
+    </thead>
+
+
+    @foreach (var x in Model)
+    {
+        <tr>
+           
+            <td>@x.MusteriAd</td>
+            <td>@x.MusteriSoyad</td>
+            <td>@x.MusteriSehir</td>
+            <td>@x.MusteriMail</td>
+
+            <td><a href=" /Musteri/MusteriGetir/@x.Musteriid" class=" btn btn-warning">Güncelle </a></td>
+            <td><a href=" /Musteri/MusteriSil/@x.Musteriid" class=" btn btn-danger">Sil </a></td>
+            <td><a href=" /Musteri/MusteriSatisGecmisi/@x.Musteriid" class=" btn btn-secondary"> Satış Geçmişi </a></td>
+        </tr>
+    }
+
+</table>
+
+<a href="/Musteri/YeniMusteri/" class="btn btn-outline-info"> Yeni Müşteri Ekle </a>
+
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+
+
+
+
+<link href="https://cdn.datatables.net/1.10.15/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/responsive/2.1.1/css/responsive.bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.datatables.net/1.10.15/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.15/js/dataTables.bootstrap4.min.js "></script>
+
+<script>
+    $('#tbl3').dataTable({});
+</script>
+

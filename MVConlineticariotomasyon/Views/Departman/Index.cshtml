@@ -1,0 +1,45 @@
+﻿@using MVConlineticariotomasyon.Models.Siniflar
+@model List<Departman>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<br />
+<h2> Departman Listesi</h2>
+
+<table class="table table-bordered" style="margin-top:30px; font-style:italic">
+
+
+
+    <tr>
+       
+        <th> DEPARTMAN ADI</th>
+        <th> GÜNCELLE</th>
+        <th> SİL</th>
+        <th> DETAYLAR</th>
+    </tr>
+
+
+
+
+    @foreach (var D in Model)
+    {
+
+
+        <tr>
+            
+            <td>
+                @D.DepartmanAd
+
+            </td>
+            <td> <a href="/Departman/DepartmanGetir/@D.Departmanid" class="btn btn-success"> Güncelle </a> </td>
+            <td> <a href="/Departman/DepartmanSil/@D.Departmanid" class="btn btn-danger"> Sil </a> </td>
+            <td> <a href="/Departman/DepartmanDetay/@D.Departmanid" class="btn btn-outline-dark"> Detaylar </a> </td>
+        </tr>
+    }
+</table>
+<a href="/Departman/DepartmanEkle" class="btn btn-outline-info">  Departman Ekle </a>
+
+

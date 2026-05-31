@@ -1,0 +1,92 @@
+﻿@using MVConlineticariotomasyon.Models.Siniflar
+@model List<Faturalar>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<br />
+<h2> Faturalar Listesi</h2>
+
+<table class="table table-bordered" style="margin-top:30px; font-style:italic">
+
+
+
+    <tr>
+
+        <th> FATURA SERİ NO & SIRA NO</th>
+
+        <th> TARİH </th>
+        <th> SAAT </th>
+        <th> TOPLAM </th>
+        <th> GÜNCELLE </th>
+        <th> DETAYLAR </th>     
+        <th> Kalem </th>
+    </tr>
+
+
+
+
+    @foreach (var F in Model)
+    {
+
+
+        <tr>
+
+            <td>
+                @F.FaturaSeriNo @F.FaturaSiraNo
+            </td>
+
+
+
+            <td>
+                @Convert.ToDateTime(F.Tarih).ToString("dd/MM/yyyy")
+            </td>
+            <td>
+                @F.Saat
+            </td>
+            <td> @F.ToplamTutar</td>
+
+
+            <td> <a href="/Faturalar/FaturaGetir/@F.Faturaid" class="btn btn-success"> Güncelle </a> </td>
+
+            <td> <a href="/Faturalar/FaturaDetay/@F.Faturaid" class="btn btn-outline-dark"> Detaylar </a> </td>         
+            <td> <a href="/Faturalar/FaturaDetay/@F.Faturaid" class="btn btn-outline-dark"> Kalem </a> </td>
+        </tr>
+    }
+</table>
+<a href="/Faturalar/FaturaEkle" class="btn btn-outline-info"> Yeni Fatura Girişi </a>
+<br />
+<br />
+<button class="btn btn-dark" data-toggle="modal" data-target="#Modal1">Popup Penceresi </button>
+
+<div class=" modal" id="Modal1">
+    <div class=" modal-dialog">
+        <div class=" modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"> Popup Ekranı</h2>
+            </div>
+            <div class="modal-body">
+                <table class=" table table-bordered">
+                    <tr>
+                        <td>SeriNo</td>
+                        <td>SıraNo</td>
+                        <td>Tutar</td>
+                    </tr>
+                    @foreach (var x in Model)
+                    {
+                        <tr>
+                            <td>@x.FaturaSeriNo</td>
+                            <td>@x.FaturaSiraNo</td>
+                            <td>@x.ToplamTutar</td>
+                        </tr>
+                    }
+                </table>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Tamam</button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+

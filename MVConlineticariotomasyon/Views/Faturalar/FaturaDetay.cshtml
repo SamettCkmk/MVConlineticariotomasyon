@@ -1,0 +1,42 @@
+﻿@using MVConlineticariotomasyon.Models.Siniflar
+@model List<FaturaKalem>
+@{
+    ViewBag.Title = "FaturaDetay";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<br />
+<h2>Fatura Kalem Detay Sayfası</h2>
+<br />
+
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item active"> </li>
+</ol>
+
+<table class="table table-hover">
+
+    <tr>
+        <th> Fatura Kalem ID</th>
+        <th> Açıklama</th>
+        <th>  Miktar </th>
+        <th> Birim Fiyat</th>
+        <th> Tutar</th>
+       
+
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.Faturakalemid</td>
+            <td> @x.FaturakalemAciklama</td>
+            <td> @x.FaturakalemMiktar</td>
+            <td> @x.BirimFiyat</td>
+            <td> @x.BirimFiyat</td>
+          
+        </tr>
+    }
+
+
+</table>
+<a href="/Faturalar/YeniKalem " class="btn btn- btn-outline-warning"> Yeni Fatura Kalem</a>
+

@@ -1,0 +1,32 @@
+﻿@model MVConlineticariotomasyon.Models.Siniflar.Musteri
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_CariLayout.cshtml";
+}
+<br />
+<h2>ZYZ BİLİŞİM Müşteri Bilgi Sayfası</h2>
+<br />
+@using (Html.BeginForm("Index2", "CariPanel2", FormMethod.Post))
+{
+    <table class="table table-borderless">
+        <tr>
+            <td> <label> Mailiniz:@HttpContext.Current.User.Identity.Name</label></td>
+        </tr>
+        <tr>
+            <td> @Html.TextBoxFor(x => x.MusteriAd, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td> @Html.TextBoxFor(x => x.MusteriSoyad, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td> @Html.TextBoxFor(x => x.MusteriSehir, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td> @Html.TextBoxFor(x => x.MusteriSifre, new { @class = "form-control" })</td>
+        </tr>
+    </table>
+
+    <button class="btn btn-success"> Bilgilerimi Güncelle</button>
+}
+
+

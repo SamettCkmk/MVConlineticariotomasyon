@@ -1,0 +1,23 @@
+﻿@model MVConlineticariotomasyon.Models.Siniflar.Kategori
+@{
+    ViewBag.Title = "KategoriGetir";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<br />
+<h2>KategoriGüncelleme</h2>
+<br />
+@using (Html.BeginForm("KategoriGuncelle", "Kategori", FormMethod.Post))
+{
+    <div class="form-group">
+        @Html.LabelFor(x=> x.Kategoriad)
+        @Html.TextBoxFor(x=> x.Kategoriad,new {@class="form-control"})
+        @Html.HiddenFor(x=> x.Kategoriid)
+
+
+        
+    </div>
+    <button class=" btn btn-warning"> Güncelle </button>
+}
+
+

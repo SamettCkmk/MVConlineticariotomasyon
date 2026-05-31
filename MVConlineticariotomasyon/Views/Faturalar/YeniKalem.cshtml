@@ -1,0 +1,28 @@
+﻿@model MVConlineticariotomasyon.Models.Siniflar.FaturaKalem
+@{
+    ViewBag.Title = "YeniKalem";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<br />
+<h2>Yenİ Kalem Girişi </h2>
+<form class="form-group" method="post">
+    
+    @Html.LabelFor(x => x.FaturakalemAciklama)
+    @Html.TextBoxFor(x => x.FaturakalemAciklama, new { @class = "form-control" })
+    <br />
+    @Html.LabelFor(x => x.FaturakalemMiktar)
+    @Html.TextBoxFor(x => x.FaturakalemMiktar, new { @class = "form-control" })
+    <br />
+    @Html.LabelFor(x => x.BirimFiyat)
+    @Html.TextBoxFor(x => x.BirimFiyat, new { @class = "form-control" })
+    <br />
+    @Html.LabelFor(x => x.Tutar)
+    @Html.TextBoxFor(x => x.Tutar, new { @class = "form-control" })
+    <br />
+  
+    
+
+    <button class=" btn btn-outline-success"> Kaydet </button>
+
+</form>

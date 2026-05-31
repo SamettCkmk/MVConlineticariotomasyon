@@ -1,0 +1,52 @@
+﻿@using MVConlineticariotomasyon.Models.Siniflar
+@model List<SatisHareket>
+@{
+    ViewBag.Title = "SatisDetay";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<br />
+<h2> Satış Detay Sayfası</h2>
+<br />
+
+<table class="table table-hover">
+    <tr>
+        <th> Satış Id</th>
+        <th> Ürün </th>
+        <th> Müşteri</th>
+        <th> Personel</th>
+        <th> Birim Fiyat</th>
+        <th> Adet</th>
+        <th> Toplam Tutar</th>
+        <th> Tarih</th>
+
+
+
+
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+
+            <td>@x.Satisid </td>
+            <td>@x.Urunler.Urunad </td>
+            <td>@x.Musteri.MusteriAd @x.Musteri.MusteriSoyad </td>
+            <td>@x.Personel.PersonelAd @x.Personel.PersonelSoyad </td>
+            <td>@x.BirimFiyat </td>
+            <td>@x.Adet </td>
+            <td>@x.ToplamTutar </td>
+            <td>@x.Tarih </td>
+
+
+        </tr>
+
+    }
+
+</table>
+<td><button class=" btn btn-warning"> Yazdır </button> </td> 
+
+
+
+
+
+

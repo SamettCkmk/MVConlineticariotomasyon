@@ -1,0 +1,32 @@
+﻿@using MVConlineticariotomasyon.Models.Siniflar
+@model List<SatisHareket>
+@{
+    ViewBag.Title = "Siparislerim";
+    Layout = "~/Views/Shared/_CariLayout.cshtml";
+}
+
+<h2>Siparislerim</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Ürün Adı</th>
+        <th>Adet</th>
+        <th>Birim Fiyat</th>
+        <th>Toplam Tutar</th>
+        <th>Personel</th>
+        <th>Tarih</th>
+
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.Urunler.Urunad</td>
+            <td>@x.Adet</td>
+            <td>@x.BirimFiyat</td>
+            <td>@x.ToplamTutar</td>
+            <td>@x.Personel.PersonelAd @x.Personel.PersonelSoyad</td>
+            <td>@Convert.ToDateTime(x.Tarih).ToString("dd/MM/yyyy")</td>
+        </tr>
+     }
+</table>
+

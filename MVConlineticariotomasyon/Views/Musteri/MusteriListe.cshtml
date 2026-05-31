@@ -1,0 +1,167 @@
+﻿@using MVConlineticariotomasyon.Models.Siniflar
+@model List<Musteri>
+@{
+    ViewBag.Title = "MusteriListe";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+
+<body class="hold-transition sidebar-mini">
+    <!-- Site wrapper -->
+    <div class="wrapper">
+        <!-- Navbar -->
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+            <!-- Left navbar links -->
+            <ul class="navbar-nav">
+            </ul>
+
+            <!-- SEARCH FORM -->
+            <form class="form-inline ml-3">
+                <div class="input-group input-group-sm">
+                    <input class="form-control form-control-navbar" type="search" placeholder="Search" aria-label="Search">
+                    <div class="input-group-append">
+                        <button class="btn btn-navbar" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Right navbar links -->
+
+        </nav>
+        <!-- /.navbar -->
+        <!-- Main Sidebar Container -->
+        <!-- Content Wrapper. Contains page content -->
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <br />
+                        <h1>Müşteriler</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href=Musteri/Index/ /> Müşteriler</a></li>
+
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+
+            <!-- Default box -->
+            <div class="card card-solid">
+                <div class="card-body pb-0">
+                    <div class="row d-flex align-items-stretch">
+                        <br />
+                        @foreach (var x in Model)
+                        {
+
+                            <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">
+                                <div class="card bg-light">
+                                    <div class="card-header text-muted border-bottom-0">
+                                        Müşteri Bilgi Kartı
+                                    </div>
+                                    <div class="card-body pt-0">
+
+                                        <div class="row">
+                                            <div class="col-7">
+                                                <br />
+                                                <h2 class="lead"><b>@x.MusteriAd @x.MusteriSoyad</b></h2>
+                                                <p class="text-muted text-sm"><b>Şehir:       </b> @x.MusteriSehir </p>
+                                                <ul class="ml-4 mb-0 fa-ul text-muted">
+                                                    <li class="fa-medium"><span class="fa-amazon-pay"><i class="fas fa-lg fa-phone"></i></span> Mail:@x.MusteriMail</li>
+                                                    
+                                                    <li class="small"><span class="fa-li"><i class="fas fa-lg fa-phone"></i></span> Phone #: + 800 - 12 12 23 52</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-5 text-center">
+                                                <br />
+                                                <img src="#" alt="" class="img-size-64 card-img-bottom">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-footer">
+                                        <div class="text-right">
+
+                                            <a href="/Musteri/MusteriSatisGecmisi/@x.Musteriid" class="btn btn-sm btn-primary">
+                                                <i class="fas fa-user"></i> Satış Geçmişi
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                        }
+                        <br />
+
+
+
+                        <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">
+
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">
+
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">
+
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">
+
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">
+
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">
+
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">
+
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">
+
+                        </div>
+                    </div>
+                </div>
+                <!-- /.card-body -->
+                
+                <!-- /.card-footer -->
+            </div>
+            <!-- /.card -->
+
+        </section>
+        <!-- /.content -->
+    </div>
+    <!-- /.content-wrapper -->
+
+    <footer class="main-footer">
+        <strong>Samet Ç. &copy; 2023-2024 <a href="http://adminlte.io">ZYZ BİLİŞİM</a>.</strong>
+
+    </footer>
+
+    <!-- Control Sidebar -->
+    <!-- Control sidebar content goes here -->
+    <!-- /.control-sidebar -->
+    <!-- ./wrapper -->
+    <!-- jQuery -->
+    <script src="~/AdminLTE-3.0.4/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="~/AdminLTE-3.0.4/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- AdminLTE App -->
+    <script src="~/AdminLTE-3.0.4/dist/js/adminlte.min.js"></script>
+    <!-- AdminLTE for demo purposes -->
+    <script src="~/AdminLTE-3.0.4/dist/js/demo.js"></script>
+</body>
+</html>
+
+
+
+

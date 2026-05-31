@@ -1,0 +1,77 @@
+﻿
+@using MVConlineticariotomasyon.Models.Siniflar
+@model List<Urunler>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+<br />
+@using (Html.BeginForm("Index", "Urun", FormMethod.Get))
+{
+    <p>
+       Aranacak Ürün Adı:  @Html.TextBox("p")
+        <input type="submit"  value="Ara" />
+    </p>
+}
+
+<br />
+<h2>Ürün Listesi</h2>
+<br />
+<table id="tbl2" class=" table table-bordered">
+
+
+    <thead>
+        <tr>
+
+            <th> ÜRÜN AD</th>
+            <th> ÜRÜN MARKA</th>
+            <th> ÜRÜN STOK</th>
+            <th>ÜRÜN ALIŞ FİYATI</th>
+            <th> ÜRÜN SATIŞ FİYATI</th>
+            <th> ÜRÜN KATEGORİ</th>
+            <th> ÜRÜN SİL</th>
+            <th> ÜRÜN GÜNCELLE</th>
+        </tr>
+    </thead>
+
+    @foreach (var U in Model)
+    {
+        <tr>
+
+            <td> @U.Urunad</td>
+            <td> @U.Marka</td>
+            <td> @U.Stok</td>
+            <td> @U.Alisfiyati ₺</td>
+            <td> @U.Satisfiyati ₺</td>
+            <td> @U.Kategori.Kategoriad</td>
+
+            <td> <a href="/Urun/UrunSil/@U.Urunid" class="btn btn-danger">Sil </a></td>
+            <td> <a href="/Urun/UrunGetir/@U.Urunid" class="btn btn-success">Güncelle </a></td>
+
+
+        </tr>
+
+    }
+</table>
+
+<a href="/Urun/YeniUrun" class="btn btn-info">  Yeni Ürün Ekle</a>
+
+
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+
+
+
+
+<link href="https://cdn.datatables.net/1.10.15/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/responsive/2.1.1/css/responsive.bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.datatables.net/1.10.15/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.15/js/dataTables.bootstrap4.min.js "></script>
+
+<script>
+    $('#tbl2').dataTable({});
+</script>
+
+
+

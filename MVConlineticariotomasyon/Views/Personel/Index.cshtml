@@ -1,0 +1,73 @@
+﻿@using MVConlineticariotomasyon.Models.Siniflar;
+@model List<Personel>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<br />
+<h2> Personel Listesi</h2>
+
+<table id="tbl4" class="table table-responsive-lg" style="margin-top:30px; font-style:italic">
+
+    <thead>
+
+        <tr>
+
+            <th> PERSONEL AD</th>
+            <th> PERSONEL SOYAD</th>
+            <th> PERSONEL GÖRSEL</th>
+            <th> DEPARTMAN </th>
+            <th> GÜNCELLE</th>
+            <th> SATIŞLAR</th>
+        </tr>
+    </thead>
+
+
+
+
+    @foreach (var P in Model)
+    {
+
+
+        <tr>
+
+            <td> @P.PersonelAd</td>
+            <td> @P.PersonelSoyad</td>
+            <td>
+                <img src=" @P.PersonelGorsel" style="height:50px; width:80px;" />
+            </td>
+            <td> @P.Departman.DepartmanAd</td>
+
+
+            <td> <a href="/Personel/PersonelGetir/@P.Personelid" class="btn btn-success"> Güncelle </a> </td>
+
+            <td> <a href="/Departman/DepartmanDetaySatis/@P.Personelid" class="btn btn-outline-dark"> Detaylar </a> </td>
+        </tr>
+    }
+</table>
+<a href="/Personel/PersonelEkle" class="btn btn-outline-info"> Personel Ekle </a>  
+
+<a href=" /Personel/PersonelListe/" class=" btn btn-danger"> Personel Kartları</a>       
+
+
+
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+
+
+
+
+<link href="https://cdn.datatables.net/1.10.15/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/responsive/2.1.1/css/responsive.bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.datatables.net/1.10.15/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.15/js/dataTables.bootstrap4.min.js "></script>
+
+<script>
+    $('#tbl4').dataTable({});
+</script>
+
+
+
+
